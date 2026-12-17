@@ -998,6 +998,10 @@ int perturbations_init(
     class_finish_parallel();
   }
 
+  /* Modified_CLASS: sin esta marca, struct_cleanup() de classy nunca llamaba a perturbations_free()
+     y cada compute() perdía toda la memoria de las perturbaciones (~0.17 MB por modo de k_output_values) */
+  ppt->is_allocated = _TRUE_;
+
   return _SUCCESS_;
 }
 
@@ -1098,6 +1102,8 @@ int perturbations_free(
     }
 
   }
+
+  ppt->is_allocated = _FALSE_;   /* Modified_CLASS: ver perturbations_init */
 
   return _SUCCESS_;
 
