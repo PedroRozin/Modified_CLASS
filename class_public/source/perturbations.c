@@ -9191,11 +9191,15 @@ int perturbations_derivs(double tau,
         dy[pv->index_pt_delta_cdm] = -(y[pv->index_pt_theta_cdm]+metric_continuity); /*acá cdm density delta_prima en el gauge newtoniano */
         /*DEBUG*/
         /*create a file with delta, delta_prime, a and k*/
-        FILE * fdelta_cdm;
-        fdelta_cdm = fopen("delta_prime_cdm.txt","a");
-        fprintf(fdelta_cdm,"%e %e %e %e %e %e %e\n",y[pv->index_pt_delta_cdm],
-          dy[pv->index_pt_delta_cdm], y[pv->index_pt_delta_b], dy[pv->index_pt_delta_b],a,k, a_prime_over_a);
-        fclose(fdelta_cdm);
+        /* acá: solo si write_delta_prime_file = yes (default). Con 'no' no se crea el archivo y las mismas
+           cantidades se obtienen con k_output_values + get_perturbations() (delta_prime_cdm, delta_prime_b) */
+        if (ppt->write_delta_prime_file == _TRUE_) {
+          FILE * fdelta_cdm;
+          fdelta_cdm = fopen("delta_prime_cdm.txt","a");
+          fprintf(fdelta_cdm,"%e %e %e %e %e %e %e\n",y[pv->index_pt_delta_cdm],
+            dy[pv->index_pt_delta_cdm], y[pv->index_pt_delta_b], dy[pv->index_pt_delta_b],a,k, a_prime_over_a);
+          fclose(fdelta_cdm);
+        }
 
         dy[pv->index_pt_theta_cdm] = - a_prime_over_a*y[pv->index_pt_theta_cdm] + metric_euler; /* cdm velocity */
       }

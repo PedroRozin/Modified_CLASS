@@ -2099,6 +2099,10 @@ int input_read_parameters_general(struct file_content * pfc,
   /** 4.d) Do we want output perturbations in current gauge, instead of automatic conversion to Newtonian variables? */
   class_read_flag("get_perturbations_in_current_gauge",ppt->get_perturbations_in_current_gauge);
 
+  /** 4.e) (Modified_CLASS) Do we want to write delta_prime_cdm.txt? (yes by default; the same quantities are
+      available without the file through k_output_values / get_perturbations()) */
+  class_read_flag("write_delta_prime_file",ppt->write_delta_prime_file);
+
   /** 5) h in [-] and H_0/c in [1/Mpc = h/2997.9 = h*10^5/c] */
   /* Read */
   class_call(parser_read_double(pfc,"H0",&param1,&flag1,errmsg),
@@ -5745,6 +5749,7 @@ int input_default_params(struct background *pba,
   ppt->has_matter_source_in_current_gauge = _FALSE_;
   /** 4.d) keep output perturbations in current gauge */
   ppt->get_perturbations_in_current_gauge = _FALSE_;
+  ppt->write_delta_prime_file = _TRUE_;  /* Modified_CLASS */
 
   /** 5) Hubble parameter */
   pba->h = 0.67810;

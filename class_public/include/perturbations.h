@@ -200,6 +200,8 @@ struct perturbations
 
   short has_matter_source_in_current_gauge; /**< whether to keep matter and baryon+CDM sources in current gauge, instead of automatic conversion to gauge-invariant variables */
 
+  short write_delta_prime_file; /**< (Modified_CLASS) whether to append delta, delta', a, k and a'/a of cdm and baryons to 'delta_prime_cdm.txt' in the current directory, at every call of perturbations_derivs (Newtonian gauge only). Default: yes */
+
   short get_perturbations_in_current_gauge; /**< whether to keep the output table of perturbations (controlled by 'store_perturbations' and 'k_output_values') in current gauge, instead of automatic conversion to Newtonian gauge */
 
   //@}
